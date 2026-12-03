@@ -10,8 +10,18 @@ def enabled() -> bool:
 
 
 def _models():
-    primary = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
-    return [m for m in [primary, "gemini-flash-latest"] if m]
+    """Model preference order.
+
+    The full-size flash models return 503 under load and the 2.5 family is now
+    404 for new API keys, so the chain is lite models that stay responsive.
+    _call() walks this list on any failure, so a busy model costs one retry.
+    """
+    primary = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
+    out = []
+    for m in [primary, "gemini-flash-lite-latest", "gemini-3.1-flash-lite"]:
+        if m and m not in out:
+            out.append(m)
+    return out
 
 
 def _call(parts, json_mode: bool, timeout=40):

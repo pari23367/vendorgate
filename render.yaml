@@ -8,6 +8,6 @@ services:
       - key: GEMINI_API_KEY
         sync: false        # paste your key in the Render dashboard
       - key: GEMINI_MODEL
-        value: gemini-2.5-flash
+        value: gemini-3.5-flash-lite
       - key: STAGE_DELAY
         value: "0.6"

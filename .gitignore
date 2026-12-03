@@ -1,0 +1,9 @@
+node_modules/
+frontend/dist/
+backend/data/runtime/
+__pycache__/
+.env
+*.pyc
+venv/
+backend/venv/
+.vscode/settings.local.json

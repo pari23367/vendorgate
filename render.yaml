@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: vendorgate
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false        # paste your key in the Render dashboard
+      - key: GEMINI_MODEL
+        value: gemini-2.5-flash
+      - key: STAGE_DELAY
+        value: "0.6"

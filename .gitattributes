@@ -1,0 +1,7 @@
+# Sample documents and images must stay byte-exact on every platform:
+# line-ending normalisation would corrupt them for anyone cloning on Windows.
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.ico binary

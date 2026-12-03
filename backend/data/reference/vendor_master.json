@@ -1,0 +1,6 @@
+[
+  {"vendor_id": "V-1001", "legal_name": "Orion Supplies Private Limited", "country": "IN", "tax_id": "33AACCO9114R1Z1", "bank_account": "912010045671234", "bank_code": "UTIB0000441", "onboarded": "2024-03-12", "status": "active"},
+  {"vendor_id": "V-1002", "legal_name": "Zenith Office Solutions Private Limited", "country": "IN", "tax_id": "07AAACZ1934Q1ZT", "bank_account": "00451000098712", "bank_code": "HDFC0000045", "onboarded": "2023-11-02", "status": "active"},
+  {"vendor_id": "V-1003", "legal_name": "Brightline Packaging LLP", "country": "IN", "tax_id": "24AAQCS2205L1Z8", "bank_account": "3711002200456", "bank_code": "SBIN0004587", "onboarded": "2025-01-20", "status": "active"},
+  {"vendor_id": "V-1004", "legal_name": "Cobalt Cloud Services Ltd", "country": "GB", "tax_id": "GB284710395", "bank_account": "GB29NWBK60161331926819", "bank_code": "NWBKGB2L", "onboarded": "2025-06-08", "status": "active"}
+]

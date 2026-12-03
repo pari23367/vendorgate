@@ -1,0 +1,161 @@
+[
+  {
+    "id": "happy-nimbus",
+    "title": "Clean Indian vendor",
+    "kind": "happy",
+    "expect": "approved",
+    "blurb": "All fields line up with the documents. The form says 'Pvt. Ltd.' and the documents say 'Private Limited'; name normalisation should treat these as the same.",
+    "form": {
+      "legal_name": "Nimbus Logistics Pvt. Ltd.",
+      "entity_type": "private_limited",
+      "country": "IN",
+      "address": "42, 2nd Cross, Indiranagar",
+      "city": "Bengaluru",
+      "state": "Karnataka",
+      "postal_code": "560038",
+      "tax_id": "29AAHCN4821K1Z4",
+      "pan": "AAHCN4821K",
+      "contact_name": "Ananya Rao",
+      "contact_email": "ananya.rao@nimbuslogistics.in",
+      "contact_phone": "+91 98450 11223",
+      "category": "Freight & logistics",
+      "annual_spend_inr": 2400000,
+      "bank_account_holder": "Nimbus Logistics Private Limited",
+      "bank_account_number": "50200012345678",
+      "bank_code": "HDFC0001234"
+    },
+    "documents": {
+      "incorporation_certificate": "certificate_of_incorporation.pdf",
+      "tax_certificate": "tax_registration_certificate.pdf",
+      "bank_proof": "bank_proof.pdf"
+    }
+  },
+  {
+    "id": "edge-bank-name",
+    "title": "Bank account in a person's name",
+    "kind": "edge",
+    "expect": "pending",
+    "blurb": "Everything looks fine on the form, but the cancelled cheque is for the director's personal account, not the company's. Paying a third party is a classic payment-fraud and compliance risk.",
+    "fix": {
+      "file": "kaveri_company_bank_letter.pdf",
+      "hint": "To demo the resubmission: open the run, click Edit & resubmit, swap in this bank letter and change the account number to 001505008877."
+    },
+    "form": {
+      "legal_name": "Kaveri Agro Foods Private Limited",
+      "entity_type": "private_limited",
+      "country": "IN",
+      "address": "B-14, Okhla Industrial Area Phase II",
+      "city": "New Delhi",
+      "state": "Delhi",
+      "postal_code": "110020",
+      "tax_id": "07AAKCK7310M1Z8",
+      "pan": "AAKCK7310M",
+      "contact_name": "Ramesh Kumar",
+      "contact_email": "ramesh@kaveriagro.com",
+      "contact_phone": "+91 98110 44567",
+      "category": "Food ingredients",
+      "annual_spend_inr": 1800000,
+      "bank_account_holder": "Kaveri Agro Foods Pvt Ltd",
+      "bank_account_number": "001501564421",
+      "bank_code": "ICIC0000015"
+    },
+    "documents": {
+      "incorporation_certificate": "certificate_of_incorporation.pdf",
+      "tax_certificate": "tax_registration_certificate.pdf",
+      "bank_proof": "bank_proof.pdf"
+    }
+  },
+  {
+    "id": "edge-scanned-state",
+    "title": "Scanned GST cert, wrong state",
+    "kind": "edge",
+    "expect": "pending",
+    "blurb": "The GST certificate is a scanned image, so it has to go through OCR or vision. The GSTIN passes its checksum, but its state code (27, Maharashtra) doesn't match the Delhi address. You only catch this by cross-referencing fields.",
+    "form": {
+      "legal_name": "Vertex Components LLP",
+      "entity_type": "llp",
+      "country": "IN",
+      "address": "Plot 7, Udyog Vihar, Naraina",
+      "city": "New Delhi",
+      "state": "Delhi",
+      "postal_code": "110028",
+      "tax_id": "27AAJFV5562P1ZA",
+      "pan": "AAJFV5562P",
+      "contact_name": "Meera Iyer",
+      "contact_email": "accounts@vertexcomponents.co.in",
+      "contact_phone": "+91 99100 77881",
+      "category": "Electronic components",
+      "annual_spend_inr": 3600000,
+      "bank_account_holder": "Vertex Components LLP",
+      "bank_account_number": "3920011104472",
+      "bank_code": "SBIN0001708"
+    },
+    "documents": {
+      "incorporation_certificate": "certificate_of_incorporation.pdf",
+      "tax_certificate": "gst_certificate_scan.pdf",
+      "bank_proof": "bank_proof.pdf"
+    }
+  },
+  {
+    "id": "edge-duplicate-bank",
+    "title": "Look-alike vendor reusing a bank account",
+    "kind": "edge",
+    "expect": "rejected",
+    "blurb": "A new 'Orien Supply Co' submits a valid GSTIN, but its bank account already belongs to the active vendor 'Orion Supplies'. This is a known impersonation pattern, so it's rejected and sent to compliance. The vendor isn't told why.",
+    "form": {
+      "legal_name": "Orien Supply Co Private Limited",
+      "entity_type": "private_limited",
+      "country": "IN",
+      "address": "18, Anna Salai, Teynampet",
+      "city": "Chennai",
+      "state": "Tamil Nadu",
+      "postal_code": "600018",
+      "tax_id": "33AACCO9117R1ZY",
+      "pan": "AACCO9117R",
+      "contact_name": "S. Prakash",
+      "contact_email": "orien.supply@gmail.com",
+      "contact_phone": "+91 90030 22119",
+      "category": "Office supplies",
+      "annual_spend_inr": 4200000,
+      "bank_account_holder": "Orien Supply Co Private Limited",
+      "bank_account_number": "912010045671234",
+      "bank_code": "UTIB0000441"
+    },
+    "documents": {
+      "incorporation_certificate": "certificate_of_incorporation.pdf",
+      "tax_certificate": "tax_registration_certificate.pdf",
+      "bank_proof": "bank_proof.pdf"
+    }
+  },
+  {
+    "id": "edge-uk-wrong-docs",
+    "title": "UK vendor: wrong-country tax ID and wrong document",
+    "kind": "edge",
+    "expect": "pending",
+    "blurb": "A UK company enters an Indian GSTIN in the tax ID field (a copy-paste slip) and uploads an invoice where the bank letter should be. The process has to check rules by country and recognise document types, then ask for exactly the right fixes.",
+    "form": {
+      "legal_name": "Thames Analytics Ltd",
+      "entity_type": "private_limited",
+      "country": "GB",
+      "address": "71 Clerkenwell Road",
+      "city": "London",
+      "state": "England",
+      "postal_code": "EC1R 5BL",
+      "tax_id": "07AAFCV5562P1ZM",
+      "pan": "",
+      "contact_name": "Oliver Hart",
+      "contact_email": "finance@thamesanalytics.co.uk",
+      "contact_phone": "+44 20 7946 0321",
+      "category": "Analytics services",
+      "annual_spend_inr": 9000000,
+      "bank_account_holder": "Thames Analytics Ltd",
+      "bank_account_number": "GB33BUKB20201555555555",
+      "bank_code": "BUKBGB22"
+    },
+    "documents": {
+      "incorporation_certificate": "certificate_of_incorporation.pdf",
+      "tax_certificate": "tax_registration_certificate.pdf",
+      "bank_proof": "bank_proof.pdf"
+    }
+  }
+]

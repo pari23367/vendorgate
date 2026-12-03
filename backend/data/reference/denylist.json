@@ -1,0 +1,5 @@
+[
+  {"name": "Blackstar Trading FZE", "source": "Internal fraud list", "added": "2025-09-14", "reason": "Invoice fraud, 2025"},
+  {"name": "Nordwind Shipping Ltd", "source": "Sanctions screening (mock)", "added": "2024-04-02", "reason": "Sanctioned entity"},
+  {"name": "Apex Global Impex", "source": "Internal fraud list", "added": "2026-02-11", "reason": "Fake bank-change request"}
+]

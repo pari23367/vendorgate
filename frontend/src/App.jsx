@@ -12,6 +12,19 @@ const EMPTY = {
   tax_id: '', pan: '', contact_name: '', contact_email: '', contact_phone: '', category: '', annual_spend_inr: '',
   bank_account_holder: '', bank_account_number: '', bank_code: '',
 }
+function Mark({ size = 28 }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 64 64" aria-hidden="true" className="markSvg">
+      <circle cx="32" cy="32" r="31" fill="var(--accent-soft)" />
+      <g fill="none" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M11 42 L25 30" stroke="#9cc0ff" strokeWidth="10" />
+        <path d="M53 42 L39 30" stroke="var(--accent)" strokeWidth="10" />
+        <path d="M23 29 L32 37 L41 29" stroke="var(--accent-deep)" strokeWidth="10" />
+      </g>
+    </svg>
+  )
+}
+
 const OWNER = { vendor: 'Waiting on vendor', procurement: 'Procurement review', compliance: 'Compliance', none: '—' }
 const ago = (t) => {
   const s = Math.floor(Date.now() / 1000 - t)
@@ -31,9 +44,10 @@ function Shell({ children, gemini }) {
   return (
     <div className="app">
       <header className="top">
-        <Link to="/" className="brand"><span className="mark">◆</span> VendorGate<span className="sub">vendor onboarding</span></Link>
+        <Link to="/" className="brand"><Mark size={24} /> VendorGate<span className="sub">vendor onboarding</span></Link>
         <nav>
-          <NavLink to="/" end>New submission</NavLink>
+          <NavLink to="/" end>Home</NavLink>
+          <NavLink to="/new">New submission</NavLink>
           <NavLink to="/runs">Runs</NavLink>
           <NavLink to="/reference">Rules &amp; reference</NavLink>
         </nav>
@@ -162,6 +176,46 @@ function NewSubmission() {
   )
 }
 
+/* ------------------------------------------------------------------ Home */
+function Landing() {
+  const [stats, setStats] = useState(null)
+  useEffect(() => { api.runs().then((d) => setStats(d.stats)).catch(() => {}) }, [])
+  const done = stats ? stats.approved + stats.pending + stats.rejected : 0
+  return (
+    <div className="landing">
+      <section className="hero">
+        <Mark size={92} />
+        <h1>Vendor onboarding, from submission to decision</h1>
+        <p className="lede">A vendor sends a form and three documents. VendorGate reads them, validates them,
+          cross-checks them against the form, screens for risk, and returns approved, pending or rejected —
+          with every check visible and the reply to the vendor already drafted.</p>
+        <div className="cta">
+          <Link className="primary" to="/new">New submission &rarr;</Link>
+          <Link className="ghost" to="/runs">View runs</Link>
+        </div>
+        {stats && (
+          <div className="herostats">
+            <div><b>{stats.total}</b><span>submissions processed</span></div>
+            <div><b>{secs(stats.avg_ms)}</b><span>average decision time</span></div>
+            <div><b>{done ? Math.round((stats.auto_resolved / done) * 100) : 0}%</b><span>resolved without AP touching it</span></div>
+          </div>
+        )}
+      </section>
+      <section className="features">
+        <div className="feat"><h3>Reads what vendors actually send</h3>
+          <p>Digital PDFs, scans and photos. It takes the text layer where there is one, falls back to OCR
+            where there isn&rsquo;t, and checks each file is the document it claims to be.</p></div>
+        <div className="feat"><h3>Rules decide, never the model</h3>
+          <p>The AI reads and writes. Approved, pending and rejected come from deterministic checks you can
+            read on the rules page, so every outcome can be explained to an auditor.</p></div>
+        <div className="feat"><h3>Every check is visible</h3>
+          <p>Seven stages, each showing what it looked at and what it found, including the checks that
+            passed. Nothing is decided in a black box.</p></div>
+      </section>
+    </div>
+  )
+}
+
 /* ------------------------------------------------------------------ Run view */
 const ICON = { queued: '', running: '', done: '✓', warn: '!', fail: '✕', error: '✕' }
 
@@ -269,7 +323,7 @@ function RunView() {
         </div>
         <div className="actions">
           <Badge status={done ? d?.status : null} owner={d?.owner} big />
-          {done && <Link className="ghost" to={`/?from=${run.id}`}>Edit &amp; resubmit</Link>}
+          {done && <Link className="ghost" to={`/new?from=${run.id}`}>Edit &amp; resubmit</Link>}
         </div>
       </div>
       <div className="progress"><i style={{ width: `${(progress / 7) * 100}%` }} /></div>
@@ -338,7 +392,7 @@ function Dashboard() {
   return (
     <div className="dash">
       <div className="formhead"><div><h2>Runs</h2><p className="muted">Every submission processed, newest first. Click a row to open its full trace.</p></div>
-        <Link className="primary" to="/">New submission</Link></div>
+        <Link className="primary" to="/new">New submission</Link></div>
       <div className="kpis">
         <div className="kpi"><span>Total runs</span><b>{s.total}</b></div>
         <div className="kpi approved"><span>Approved</span><b>{s.approved}</b></div>
@@ -417,7 +471,8 @@ export default function App() {
     <BrowserRouter>
       <Shell gemini={meta?.gemini}>
         <Routes>
-          <Route path="/" element={<NewSubmission />} />
+          <Route path="/" element={<Landing />} />
+          <Route path="/new" element={<NewSubmission />} />
           <Route path="/runs" element={<Dashboard />} />
           <Route path="/runs/:id" element={<RunView />} />
           <Route path="/reference" element={<Reference />} />

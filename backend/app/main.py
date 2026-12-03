@@ -138,6 +138,19 @@ def run(rid: str):
     return r
 
 
+@app.post("/api/runs/{rid}/send")
+def send_vendor_email(rid: str):
+    """Mark the drafted vendor email as released by a human reviewer.
+
+    Nothing is actually transmitted: the point is the audit trail. Who released
+    which draft, and when, is the step a buyer needs to be able to evidence.
+    """
+    email = db.mark_email_sent(rid)
+    if email is None:
+        raise HTTPException(404, "no drafted email for this run")
+    return {"ok": True, "email": email}
+
+
 @app.get("/api/runs/{rid}/files/{slot}")
 def run_file(rid: str, slot: str):
     p = db.get_file(rid, slot)

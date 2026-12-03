@@ -220,6 +220,8 @@ function RunView() {
   const [run, setRun] = useState(null)
   const [openSet, setOpenSet] = useState({})
   const [copied, setCopied] = useState(false)
+  const [sending, setSending] = useState(false)
+  const [sendErr, setSendErr] = useState('')
   const timer = useRef()
 
   useEffect(() => {
@@ -240,6 +242,16 @@ function RunView() {
   useEffect(() => {
     if (running) document.querySelector('.stage.running')?.scrollIntoView({ behavior: 'smooth', block: 'center' })
   }, [running])
+
+  const markSent = async () => {
+    setSending(true); setSendErr('')
+    try {
+      const { email } = await api.sendEmail(run.id)
+      setRun((r) => ({ ...r, email }))
+    } catch (x) {
+      setSendErr(String(x.message || x))
+    } finally { setSending(false) }
+  }
 
   if (!run) return <div className="loading">Loading run…</div>
   const d = run.decision, e = run.email, done = run.status === 'complete'
@@ -285,15 +297,19 @@ function RunView() {
             </div>
           )}
           {done && e && (
-            <div className="card email">
-              <div className="eh"><b>Draft to vendor</b><span className="muted">{e.drafted_by} · not sent</span></div>
+            <div className={`card email ${e.sent_at ? 'sent' : ''}`}>
+              <div className="eh"><b>Draft to vendor</b><span className="muted">{e.drafted_by} · {e.sent_at ? 'released' : 'not sent'}</span></div>
               <div className="kv"><span>To</span><b>{e.vendor.to}</b></div>
               <div className="kv"><span>Subject</span><b>{e.vendor.subject}</b></div>
               <pre>{e.vendor.body}</pre>
               <div className="row">
                 <button className="ghost" onClick={() => { navigator.clipboard.writeText(e.vendor.body); setCopied(true); setTimeout(() => setCopied(false), 1500) }}>{copied ? 'Copied ✓' : 'Copy'}</button>
-                <a className="primary sm" href={`mailto:${e.vendor.to}?subject=${encodeURIComponent(e.vendor.subject)}&body=${encodeURIComponent(e.vendor.body)}`}>Review &amp; send</a>
+                <a className="ghost sm" href={`mailto:${e.vendor.to}?subject=${encodeURIComponent(e.vendor.subject)}&body=${encodeURIComponent(e.vendor.body)}`}>Open in mail client ↗</a>
+                {e.sent_at
+                  ? <span className="sentmark">✓ Released {new Date(e.sent_at * 1000).toLocaleTimeString()} by {e.sent_by}</span>
+                  : <button className="primary sm" disabled={sending} onClick={markSent}>{sending ? 'Recording…' : 'Review & send'}</button>}
               </div>
+              {sendErr && <div className="error">{sendErr}</div>}
               {e.internal && <div className="internal"><div className="eh"><b>Internal alert</b><span className="muted">→ {e.internal.to}</span></div>
                 <div className="kv"><span>Subject</span><b>{e.internal.subject}</b></div><pre>{e.internal.body}</pre></div>}
             </div>

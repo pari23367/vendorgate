@@ -8,6 +8,7 @@ export const api = {
   runs: () => fetch('/api/runs').then(j),
   run: (id) => fetch(`/api/runs/${id}`).then(j),
   reference: () => fetch('/api/reference').then(j),
+  sendEmail: (id) => fetch(`/api/runs/${id}/send`, { method: 'POST' }).then(j),
   sampleFile: async (sid, slot, name) => {
     const b = await fetch(`/api/samples/${sid}/${slot}`).then((r) => r.blob())
     return new File([b], name, { type: 'application/pdf' })

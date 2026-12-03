@@ -70,6 +70,26 @@ def count():
         return c.execute("SELECT COUNT(*) FROM runs").fetchone()[0]
 
 
+def mark_email_sent(run_id, by="reviewer"):
+    """Record that a human released the drafted email.
+
+    Stored inside the existing email JSON blob rather than a new column, so the
+    runs table needs no migration. First send wins: re-posting is a no-op, which
+    keeps the audit line honest if the button is clicked twice.
+    """
+    with _lock, conn() as c:
+        row = c.execute("SELECT email FROM runs WHERE id=?", (run_id,)).fetchone()
+        if not row or not row["email"]:
+            return None
+        email = json.loads(row["email"])
+        if not email.get("sent_at"):
+            email["sent_at"] = time.time()
+            email["sent_by"] = by
+            c.execute("UPDATE runs SET email=?, updated_at=? WHERE id=?",
+                      (json.dumps(email), time.time(), run_id))
+        return email
+
+
 def store_file(run_id, slot, filename, data):
     d = FILES / run_id; d.mkdir(exist_ok=True)
     safe = "".join(ch for ch in filename if ch.isalnum() or ch in "._-")[:80] or "file"

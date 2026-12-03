@@ -58,7 +58,9 @@ def list_runs(limit=200):
     out = []
     for r in rows:
         x = _row(r, full=False)
-        dec = json.loads(r["decision"]) if r["decision"] else {}
+        # a run still in flight stores the string "null", which is truthy,
+        # so json.loads gives None rather than a dict: hence the "or {}"
+        dec = (json.loads(r["decision"]) if r["decision"] else None) or {}
         x["headline"] = dec.get("headline")
         x["counts"] = dec.get("counts")
         out.append(x)

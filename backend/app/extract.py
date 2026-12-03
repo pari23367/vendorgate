@@ -1,5 +1,5 @@
 """Document reading: text layer -> OCR fallback -> field extraction (Gemini if configured, rules otherwise)."""
-import io, re, time
+import io, os, re, shutil, time
 import pdfplumber
 from . import llm
 
@@ -32,9 +32,23 @@ LABELS = {
 }
 
 
+def _tesseract():
+    """pytesseract, pointed at a standard Windows install when tesseract is not on PATH."""
+    import pytesseract
+    if not shutil.which("tesseract"):
+        for c in ("C:/Program Files/Tesseract-OCR/tesseract.exe",
+                  "C:/Program Files (x86)/Tesseract-OCR/tesseract.exe",
+                  os.path.expandvars("$LOCALAPPDATA/Tesseract-OCR/tesseract.exe")):
+            if os.path.isfile(c):
+                pytesseract.pytesseract.tesseract_cmd = c
+                break
+    return pytesseract
+
+
 # ------------------------------------------------------------------ text
 def _ocr_pdf(data: bytes):
-    import pypdfium2 as pdfium, pytesseract
+    import pypdfium2 as pdfium
+    pytesseract = _tesseract()
     pdf = pdfium.PdfDocument(data)
     texts, first_png = [], None
     for i in range(min(len(pdf), 3)):
@@ -55,8 +69,8 @@ def get_text(data: bytes, filename: str):
     """Returns (text, method, page_png). method: text_layer | ocr | image_ocr."""
     name = filename.lower()
     if name.endswith((".png", ".jpg", ".jpeg", ".webp")):
-        import pytesseract
         from PIL import Image
+        pytesseract = _tesseract()
         img = Image.open(io.BytesIO(data))
         buf = io.BytesIO(); img.convert("RGB").save(buf, "PNG")
         return pytesseract.image_to_string(img, config="--psm 6"), "image_ocr", buf.getvalue()

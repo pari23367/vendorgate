@@ -1,10 +1,10 @@
 """The onboarding pipeline. Each stage appends checks; the decision stage is pure rules over those checks.
 
 Check result levels:
-  pass  – fine
-  info  – context, no effect
-  warn  – soft signal; recorded, may route to internal review if `review=True`
-  fail  – blocks approval. severity 'fixable' (vendor can fix -> PENDING) or 'critical' (-> REJECTED, compliance)
+  pass  - fine
+  info  - context, no effect
+  warn  - soft signal; recorded, may route to internal review if `review=True`
+  fail  - blocks approval. severity 'fixable' (vendor can fix -> PENDING) or 'critical' (-> REJECTED, compliance)
 """
 import json, os, time, uuid
 from datetime import datetime, date
@@ -180,7 +180,7 @@ class Run:
                                f"GSTIN contains PAN {g['pan']} but form PAN is {pan}", "fixable",
                                action="The PAN embedded in your GSTIN doesn't match the PAN you entered. Please confirm both.")
                 elif pan:
-                    self.check("format", "gstin_pan", "GSTIN embeds PAN", "pass", f"Characters 3–12 of GSTIN = PAN {pan}")
+                    self.check("format", "gstin_pan", "GSTIN embeds PAN", "pass", f"Characters 3 to 12 of GSTIN = PAN {pan}")
         if country == "IN":
             pan = (f.get("pan") or "").strip().upper()
             if pan:

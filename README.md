@@ -59,7 +59,7 @@ Notes: free instances sleep after ~15 min idle. Open the URL a minute before any
 ## Config
 | Env var | Default | Purpose |
 |---|---|---|
-| `GEMINI_API_KEY` | – | Enables Gemini extraction + email polish |
+| `GEMINI_API_KEY` | none | Enables Gemini extraction + email polish |
 | `GEMINI_MODEL` | `gemini-3.5-flash-lite` | Falls back to `gemini-flash-lite-latest`, then `gemini-3.1-flash-lite` |
 | `STAGE_DELAY` | `0.6` | Seconds per stage so the live view is watchable; `0` for full speed |
 

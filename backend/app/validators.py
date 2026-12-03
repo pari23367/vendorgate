@@ -132,7 +132,7 @@ def normalize_name(name: str) -> str:
 
 
 def core_name(name: str) -> str:
-    """Name with legal suffixes stripped — 'Nimbus Logistics Pvt Ltd' -> 'nimbus logistics'."""
+    """Name with legal suffixes stripped: 'Nimbus Logistics Pvt Ltd' -> 'nimbus logistics'."""
     return " ".join(w for w in normalize_name(name).split() if w not in _LEGAL_SUFFIXES)
 
 

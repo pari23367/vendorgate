@@ -108,7 +108,7 @@ def cancelled_cheque(path, bank, holder, acct, ifsc, branch):
 def invoice(path, seller, buyer, number):
     c = canvas.Canvas(str(path), pagesize=A4)
     _header(c, "TAX INVOICE", seller, colors.HexColor("#5b2a86"))
-    y = _rows(c, [("Invoice No", number), ("Invoice Date", "03 Nov 2026"), ("Bill To", buyer), ("Description", "Data analytics retainer — October 2026"), ("Amount", "GBP 8,400.00"), ("VAT 20%", "GBP 1,680.00"), ("Total Due", "GBP 10,080.00")])
+    y = _rows(c, [("Invoice No", number), ("Invoice Date", "03 Nov 2026"), ("Bill To", buyer), ("Description", "Data analytics retainer, October 2026"), ("Amount", "GBP 8,400.00"), ("VAT 20%", "GBP 1,680.00"), ("Total Due", "GBP 10,080.00")])
     c.setFont("Helvetica", 10); c.drawString(40, y - 20, "Payment terms: 30 days. Please quote the invoice number with payment.")
     _footer(c, "Sample document generated for a demo.")
     c.save()

@@ -25,7 +25,7 @@ function Mark({ size = 28 }) {
   )
 }
 
-const OWNER = { vendor: 'Waiting on vendor', procurement: 'Procurement review', compliance: 'Compliance', none: '—' }
+const OWNER = { vendor: 'Waiting on vendor', procurement: 'Procurement review', compliance: 'Compliance', none: '-' }
 const ago = (t) => {
   const s = Math.floor(Date.now() / 1000 - t)
   if (s < 60) return `${s}s ago`
@@ -187,7 +187,7 @@ function Landing() {
         <Mark size={92} />
         <h1>Vendor onboarding, from submission to decision</h1>
         <p className="lede">A vendor sends a form and three documents. VendorGate reads them, validates them,
-          cross-checks them against the form, screens for risk, and returns approved, pending or rejected —
+          cross-checks them against the form, screens for risk, and returns approved, pending or rejected,
           with every check visible and the reply to the vendor already drafted.</p>
         <div className="cta">
           <Link className="primary" to="/new">New submission &rarr;</Link>
@@ -413,7 +413,7 @@ function Dashboard() {
               <td className="muted nowrap">{ago(r.created_at)}</td>
               <td><b>{r.vendor_name}</b> <span className="cc">{r.country}</span><div className="muted small">{r.headline}</div></td>
               <td>{r.status === 'complete' ? <Badge status={r.outcome} /> : <Badge />}</td>
-              <td className="small">{OWNER[r.owner] || '—'}</td>
+              <td className="small">{OWNER[r.owner] || '-'}</td>
               <td>{r.counts && <span className="counts"><i className="pass">{r.counts.pass}</i>{r.counts.warn > 0 && <i className="warn">{r.counts.warn}</i>}{r.counts.fail > 0 && <i className="fail">{r.counts.fail}</i>}</span>}</td>
               <td><div className="risk sm"><i style={{ width: `${r.risk || 0}%` }} /></div></td>
               <td className="muted">{secs(r.duration_ms)}</td>
@@ -431,7 +431,7 @@ function Dashboard() {
 const RULES = [
   ['Intake', 'Required fields depend on the country (India also needs a PAN). All three documents must be uploaded.'],
   ['Documents', 'Use the PDF text layer when it exists, otherwise run OCR (or Gemini vision). Classify each document and reject the wrong type, e.g. an invoice uploaded as bank proof.'],
-  ['Format', 'The tax ID must be the right kind for the country. GSTIN: checksum, state code must match the address, characters 3–12 must equal the PAN. PAN: 4th character must match the entity type. IFSC and IBAN (mod-97) are validated.'],
+  ['Format', 'The tax ID must be the right kind for the country. GSTIN: checksum, state code must match the address, characters 3 to 12 must equal the PAN. PAN: 4th character must match the entity type. IFSC and IBAN (mod-97) are validated.'],
   ['Cross-check', 'Compare the form against the documents: names (fuzzy, after normalising "Pvt"↔"Private"), tax ID, state, account number, bank code. The bank account holder must be the legal entity. OCR-read IDs get a 2-character tolerance.'],
   ['Risk', 'Denylist (fuzzy ≥90%), bank account already used by another vendor (critical), tax ID already registered, name that looks like an existing vendor, entity under 180 days old, free email domain on a high-spend vendor.'],
   ['Decision', 'Any critical failure → REJECTED (compliance). Any fixable failure → PENDING (vendor). Only review flags, or spend above the auto-approve cap → PENDING (procurement). Otherwise → APPROVED.'],

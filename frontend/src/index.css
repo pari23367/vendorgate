@@ -233,3 +233,79 @@ table.mini { width: 100%; border-collapse: collapse; font-size: 12.5px; }
 /* decision card */
 .decision { border-top-width: 5px; }
 .dstatus { font-size: 32px; }
+
+/* ============================================================================
+   Refinement pass 2: pipeline as a timeline, decision card, micro-detail
+   ========================================================================== */
+
+/* --- pipeline reads as a connected timeline, not a stack of cards --------- */
+.stage { position: relative; }
+.stage + .stage::before {
+  content: ""; position: absolute; left: 31px; top: -11px; width: 2px; height: 11px;
+  background: var(--line); border-radius: 2px;
+}
+.stage.done + .stage::before, .stage.warn + .stage::before { background: #cfd8e8; }
+.stage:not(.queued) { opacity: 1; }
+.stage.running .dot { animation: pulsering 1.9s ease-out infinite; }
+@keyframes pulsering {
+  0%   { box-shadow: 0 0 0 0 rgba(45, 125, 255, .42); }
+  70%  { box-shadow: 0 0 0 11px rgba(45, 125, 255, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(45, 125, 255, 0); }
+}
+.sh { padding: 15px 18px; border-radius: var(--r); }
+.st b { font-size: 14px; letter-spacing: -0.01em; }
+.stage.done .dot, .stage.warn .dot, .stage.fail .dot { font-size: 14px; }
+
+/* checks get a severity rail, so the eye finds failures without reading */
+.check { border-left: 2px solid transparent; border-radius: 0 8px 8px 0; padding-left: 10px; }
+.check.fail  { border-left-color: var(--bad); background: linear-gradient(90deg, var(--bad-bg), transparent 55%); }
+.check.warn  { border-left-color: var(--warn); background: linear-gradient(90deg, var(--warn-bg), transparent 55%); }
+.check.pass:hover, .check.info:hover { background: #f6f9fe; }
+.check .pill { width: 48px; border-radius: 6px; padding: 3px 0; }
+
+/* --- decision card: the payoff moment ------------------------------------ */
+.decision { border-top-width: 0; padding-top: 22px; overflow: hidden; }
+.decision::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 5px; }
+.decision { position: relative; }
+.decision.approved { background: linear-gradient(180deg, rgba(21, 122, 74, .08), #fff 130px); }
+.decision.pending  { background: linear-gradient(180deg, rgba(161, 92, 0, .09), #fff 130px); }
+.decision.rejected { background: linear-gradient(180deg, rgba(180, 35, 42, .08), #fff 130px); }
+.decision.approved::before { background: var(--ok); }
+.decision.pending::before  { background: var(--warn); }
+.decision.rejected::before { background: var(--bad); }
+.dstatus { font-size: 34px; line-height: 1.1; }
+.dsec { margin-top: 16px; }
+.risk { height: 8px; border-radius: 99px; box-shadow: inset 0 1px 2px rgba(16, 24, 40, .09); }
+.risk i { border-radius: 99px; transition: width .6s cubic-bezier(.4, 0, .2, 1); }
+
+/* --- badges and chips ----------------------------------------------------- */
+.badge { padding: 4px 11px 4px 9px; }
+.badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex: none; }
+.badge.running::before { display: none; }
+.badge.big { padding: 8px 18px 8px 15px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; font-weight: 500; }
+.chip.on::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; animation: blink 2.2s ease-in-out infinite; }
+@keyframes blink { 50% { opacity: .35; } }
+
+/* --- dashboard table ------------------------------------------------------ */
+.runs tbody tr { transition: background .12s; }
+.runs tbody tr td:first-child { border-left: 2px solid transparent; }
+.runs tbody tr:hover td:first-child { border-left-color: var(--accent); }
+
+/* --- scenario picker ------------------------------------------------------ */
+.scenario { transition: transform .15s, box-shadow .15s, border-color .15s; }
+.scenario.active { box-shadow: 0 0 0 3px var(--accent-soft), var(--shadow-lg); }
+.fixlink { color: var(--accent); }
+
+/* --- forms ---------------------------------------------------------------- */
+.drop { transition: border-color .15s, background .15s; }
+.drop:hover { background: #f7faff; }
+legend { color: var(--accent); opacity: .85; }
+
+/* --- email draft ---------------------------------------------------------- */
+.email pre { border-color: var(--line); line-height: 1.6; }
+
+/* respect the user's motion preference */
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+}

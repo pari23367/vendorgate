@@ -48,12 +48,12 @@ def _start(form, files, source, parent_id=None, background=True, delay=None):
 
 
 def seed():
-    """Populate the dashboard on a fresh deploy (Render's disk is ephemeral)."""
+    """Load the inbound submission queue on a fresh deploy (the disk is ephemeral)."""
     if db.count() > 0:
         return
     for sc in _scenarios():
         files = {slot: (fn, (SAMPLES / sc["id"] / fn).read_bytes()) for slot, fn in sc["documents"].items()}
-        _start(sc["form"], files, f"sample: {sc['title']} (seeded)", background=False, delay=0)
+        _start(sc["form"], files, "supplier portal", background=False, delay=0)
 
 
 @app.on_event("startup")

@@ -77,7 +77,7 @@ function NewSubmission() {
   const submit = async (e) => {
     e.preventDefault(); setBusy(true); setErr('')
     try {
-      const src = parent ? `resubmission of ${parent}` : scenario?.id ? `sample: ${scenario.title}` : 'manual entry'
+      const src = parent ? `resubmission of ${parent}` : scenario?.id ? 'supplier portal' : 'manual entry'
       const { id } = await api.submit({ ...form, annual_spend_inr: Number(form.annual_spend_inr) || 0 }, files, src, parent)
       nav(`/runs/${id}`)
     } catch (x) { setErr(String(x.message || x)); setBusy(false) }
@@ -90,15 +90,15 @@ function NewSubmission() {
   return (
     <div className="split">
       <aside className="scenarios">
-        <h3>Start from a scenario</h3>
-        <p className="muted">Each scenario loads a real form and real PDFs. You can edit anything before running, or fill the form from scratch.</p>
+        <h3>Incoming submissions</h3>
+        <p className="muted">Received through the supplier portal and waiting to be processed. Open one to review and run it, or enter a new vendor below.</p>
         {samples.map((s) => (
           <button key={s.id} className={`scenario ${scenario?.id === s.id ? 'active' : ''}`} onClick={() => load(s)}>
-            <div className="row"><span className={`tag ${s.kind}`}>{s.kind === 'happy' ? 'Happy path' : 'Edge case'}</span>
-              <span className={`expect ${s.expect}`}>→ {s.expect}</span></div>
+            <div className="row"><span className="cc">{s.form?.country}</span>
+              <span className="muted small">{s.form?.category}</span></div>
             <strong>{s.title}</strong>
             <small>{s.blurb}</small>
-            {s.fix && <a className="fixlink" href={`/api/fixes/${s.fix.file}`} download onClick={(e) => e.stopPropagation()} title={s.fix.hint}>↓ Vendor's corrected bank letter (for the resubmission demo)</a>}
+            {s.fix && <a className="fixlink" href={`/api/fixes/${s.fix.file}`} download onClick={(e) => e.stopPropagation()} title={s.fix.hint}>↓ Corrected bank letter from vendor</a>}
           </button>
         ))}
         <button className="ghost" onClick={() => { setScenario(null); setForm(EMPTY); setFiles({}) }}>Clear form</button>
@@ -107,7 +107,7 @@ function NewSubmission() {
       <form className="card form" onSubmit={submit}>
         <div className="formhead">
           <div><h2>Vendor submission</h2>
-            <p className="muted">{scenario ? `Loaded: ${scenario.title}` : 'What a vendor would submit through the supplier portal.'}</p></div>
+            <p className="muted">{scenario ? `Reviewing: ${scenario.title}` : 'What a vendor would submit through the supplier portal.'}</p></div>
           <button className="primary" disabled={busy}>{busy ? 'Starting…' : 'Run onboarding →'}</button>
         </div>
         {err && <div className="error">{err}</div>}
@@ -337,7 +337,7 @@ function Dashboard() {
   const done = s.approved + s.pending + s.rejected
   return (
     <div className="dash">
-      <div className="formhead"><div><h2>Runs</h2><p className="muted">Every submission processed, newest first. Click a row to replay its full trace.</p></div>
+      <div className="formhead"><div><h2>Runs</h2><p className="muted">Every submission processed, newest first. Click a row to open its full trace.</p></div>
         <Link className="primary" to="/">New submission</Link></div>
       <div className="kpis">
         <div className="kpi"><span>Total runs</span><b>{s.total}</b></div>
@@ -345,7 +345,7 @@ function Dashboard() {
         <div className="kpi pending"><span>Pending</span><b>{s.pending}</b></div>
         <div className="kpi rejected"><span>Rejected</span><b>{s.rejected}</b></div>
         <div className="kpi"><span>Resolved without AP touching it</span><b>{done ? Math.round((s.auto_resolved / done) * 100) : 0}%</b><small>approved, or sent back to vendor automatically</small></div>
-        <div className="kpi"><span>Avg time per run</span><b>{secs(s.avg_ms)}</b><small>seeded runs skip demo pacing</small></div>
+        <div className="kpi"><span>Avg time per run</span><b>{secs(s.avg_ms)}</b></div>
       </div>
       <div className="filters">
         {['all', 'approved', 'pending', 'rejected'].map((f) => <button key={f} className={filter === f ? 'on' : ''} onClick={() => setFilter(f)}>{f}</button>)}

@@ -1,10 +1,10 @@
 [
   {
     "id": "happy-nimbus",
-    "title": "Clean Indian vendor",
+    "title": "Nimbus Logistics Pvt. Ltd.",
     "kind": "happy",
     "expect": "approved",
-    "blurb": "All fields line up with the documents. The form says 'Pvt. Ltd.' and the documents say 'Private Limited'; name normalisation should treat these as the same.",
+    "blurb": "Freight and logistics, India. Expected annual spend INR 24,00,000. Three documents attached.",
     "form": {
       "legal_name": "Nimbus Logistics Pvt. Ltd.",
       "entity_type": "private_limited",
@@ -32,13 +32,13 @@
   },
   {
     "id": "edge-bank-name",
-    "title": "Bank account in a person's name",
+    "title": "Kaveri Agro Foods Private Limited",
     "kind": "edge",
     "expect": "pending",
-    "blurb": "Everything looks fine on the form, but the cancelled cheque is for the director's personal account, not the company's. Paying a third party is a classic payment-fraud and compliance risk.",
+    "blurb": "Food ingredients, India. Expected annual spend INR 18,00,000. Three documents attached.",
     "fix": {
       "file": "kaveri_company_bank_letter.pdf",
-      "hint": "To demo the resubmission: open the run, click Edit & resubmit, swap in this bank letter and change the account number to 001505008877."
+      "hint": "Corrected bank letter received from the vendor."
     },
     "form": {
       "legal_name": "Kaveri Agro Foods Private Limited",
@@ -67,10 +67,10 @@
   },
   {
     "id": "edge-scanned-state",
-    "title": "Scanned GST cert, wrong state",
+    "title": "Vertex Components LLP",
     "kind": "edge",
     "expect": "pending",
-    "blurb": "The GST certificate is a scanned image, so it has to go through OCR or vision. The GSTIN passes its checksum, but its state code (27, Maharashtra) doesn't match the Delhi address. You only catch this by cross-referencing fields.",
+    "blurb": "Electronic components, India. Expected annual spend INR 36,00,000. Three documents attached.",
     "form": {
       "legal_name": "Vertex Components LLP",
       "entity_type": "llp",
@@ -98,10 +98,10 @@
   },
   {
     "id": "edge-duplicate-bank",
-    "title": "Look-alike vendor reusing a bank account",
+    "title": "Orien Supply Co Private Limited",
     "kind": "edge",
     "expect": "rejected",
-    "blurb": "A new 'Orien Supply Co' submits a valid GSTIN, but its bank account already belongs to the active vendor 'Orion Supplies'. This is a known impersonation pattern, so it's rejected and sent to compliance. The vendor isn't told why.",
+    "blurb": "Office supplies, India. Expected annual spend INR 42,00,000. Three documents attached.",
     "form": {
       "legal_name": "Orien Supply Co Private Limited",
       "entity_type": "private_limited",
@@ -129,10 +129,10 @@
   },
   {
     "id": "edge-uk-wrong-docs",
-    "title": "UK vendor: wrong-country tax ID and wrong document",
+    "title": "Thames Analytics Ltd",
     "kind": "edge",
     "expect": "pending",
-    "blurb": "A UK company enters an Indian GSTIN in the tax ID field (a copy-paste slip) and uploads an invoice where the bank letter should be. The process has to check rules by country and recognise document types, then ask for exactly the right fixes.",
+    "blurb": "Analytics services, United Kingdom. Expected annual spend INR 90,00,000. Three documents attached.",
     "form": {
       "legal_name": "Thames Analytics Ltd",
       "entity_type": "private_limited",
